@@ -1,0 +1,42 @@
+# Core Flask and API dependencies
+Flask==2.3.3
+Flask-CORS==4.0.0
+python-dotenv==1.0.0
+requests==2.31.0
+psutil==5.9.6
+
+# AI and ML dependencies
+openai==1.3.0
+anthropic==0.7.0
+transformers==4.35.0
+torch==2.2.0
+numpy==1.24.3
+pandas==2.0.3
+
+# Voice and Audio processing
+pyttsx3==2.90
+pydub==0.25.1
+gTTS==2.4.0
+playsound==1.3.0
+
+# Database
+mysql-connector-python==8.1.0
+
+# Utilities
+PyYAML==6.0.1
+python-dateutil==2.8.2
+schedule==1.2.0
+
+# Async support
+aiohttp==3.9.1
+websockets==12.0
+
+# File handling
+Pillow==10.1.0
+python-multipart==0.0.6
+
+# Logging
+structlog==23.2.0
+
+# Additional dependencies for smart launcher
+pathlib2==2.3.7 

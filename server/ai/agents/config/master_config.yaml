@@ -1,0 +1,117 @@
+# ZombieCoder Master Agent Configuration
+# Industry Best Practices with Local-First Approach
+
+# Admin and Control Settings
+admin_prefix: "@him"
+admin_enabled: true
+admin_commands:
+  - "status"
+  - "health"
+  - "providers"
+  - "agents"
+
+# Agent Categories and Management
+agent_categories:
+  relationship:
+    - girlfriend_gpt
+    - relationship_agent
+  assistant:
+    - zombiecoder_ai
+  development:
+    - procoder
+  creative:
+    - creative_writer
+    - blog_writer_bn
+  business:
+    - business_agent
+  education:
+    - learning_agent
+    - instruct
+  communication:
+    - sms_reply
+  language:
+    - translation_agent
+  data:
+    - db_analyzer
+  security:
+    - security_agent
+
+# Provider Configuration - Local First
+providers:
+  # Local Providers (Priority 1-5)
+  local:
+    name: "Local Models"
+    type: "local"
+    priority: 1
+    enabled: true
+    fallback: true
+    
+  ollama:
+    name: "Ollama"
+    type: "local"
+    priority: 2
+    enabled: true
+    fallback: true
+    models:
+      - "llama2"
+      - "codellama"
+      - "mistral"
+      - "gemma"
+    
+  # Cloud Providers (Priority 6+)
+  openai:
+    name: "OpenAI"
+    type: "cloud"
+    priority: 6
+    enabled: false  # Disabled by default
+    fallback: true
+    requires_api_key: true
+    
+  huggingface:
+    name: "HuggingFace"
+    type: "cloud"
+    priority: 7
+    enabled: false
+    fallback: true
+    requires_api_key: true
+    
+  together:
+    name: "Together AI"
+    type: "cloud"
+    priority: 8
+    enabled: false
+    fallback: true
+    requires_api_key: true
+
+# Fallback Strategy
+fallback_strategy:
+  enabled: true
+  max_retries: 3
+  retry_delay: 2
+  local_first: true
+  cloud_fallback: true
+  
+# Error Handling
+error_handling:
+  show_detailed_errors: false
+  log_errors: true
+  graceful_degradation: true
+  
+# Performance Settings
+performance:
+  timeout: 30
+  max_tokens: 2048
+  temperature: 0.7
+  
+# Security Settings
+security:
+  validate_input: true
+  sanitize_output: true
+  rate_limiting: true
+  
+# Logging Configuration
+logging:
+  level: "INFO"
+  file: "logs/zombiecoder.log"
+  max_size: "10MB"
+  backup_count: 5

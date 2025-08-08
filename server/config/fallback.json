@@ -1,0 +1,49 @@
+{
+  "coding": [
+    "phind-codellama:34b",
+    "codellama:latest",
+    "deepseek-r1:8b",
+    "qwen2.5-coder:1.5b-base",
+    "mistral:latest"
+  ],
+  "general": [
+    "llama3.1:8b",
+    "mistral:latest",
+    "deepseek-r1:8b",
+    "qwen2.5-coder:1.5b-base"
+  ],
+  "stt": [
+    "whisper",
+    "whisper-large",
+    "whisper-medium"
+  ],
+  "tts": [
+    "coqui-tts",
+    "gtts",
+    "pyttsx3"
+  ],
+  "embedding": [
+    "nomic-embed-text:latest",
+    "all-minilm:latest"
+  ],
+  "documentation": [
+    "llama3.1:8b",
+    "mistral:latest",
+    "deepseek-r1:8b"
+  ],
+  "code_review": [
+    "phind-codellama:34b",
+    "codellama:latest",
+    "deepseek-r1:8b"
+  ],
+  "code_explanation": [
+    "llama3.1:8b",
+    "mistral:latest",
+    "deepseek-r1:8b"
+  ],
+  "code_fixing": [
+    "phind-codellama:34b",
+    "codellama:latest",
+    "deepseek-r1:8b"
+  ]
+}

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>সিস্টেম স্ট্রাকচার এবং মেইনটেনেন্স রিপোর্ট</title>
+    <style>
+        body {
+            font-family: 'SolaimanLipi', Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            color: #34495e;
+            border-left: 4px solid #3498db;
+            padding-left: 15px;
+            margin-top: 30px;
+        }
+
+        h3 {
+            color: #2980b9;
+            margin-top: 25px;
+        }
+
+        .server-info {
+            background: #ecf0f1;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #3498db;
+        }
+
+        .status-active {
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        .status-planning {
+            color: #f39c12;
+            font-weight: bold;
+        }
+
+        .status-inactive {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        .dependency-list {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+
+        .database-info {
+            background: #e8f5e8;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #27ae60;
+        }
+
+        .deployment-info {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #ffc107;
+        }
+
+        .code-block {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+
+        .warning {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #dc3545;
+            margin: 15px 0;
+        }
+
+        .success {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #28a745;
+            margin: 15px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🔄 সিস্টেম স্ট্রাকচার এবং মেইনটেনেন্স রিপোর্ট</h1>
+
+        <h2>📊 সার্ভার ওভারভিউ</h2>
+        <div class="server-info">
+            <p><strong>মোট সার্ভার সংখ্যা:</strong> ৪টি</p>
+            <p><strong>একটিভ সার্ভার:</strong> ৩টি</p>
+            <p><strong>প্লানিং পর্যায়ে:</strong> ১টি</p>
+        </div>
+
+        <h2>🖥️ সার্ভার ডিটেইলস</h2>
+
+        <h3>1. মেইন সার্ভার (server/app.py)</h3>
+        <div class="server-info">
+            <p><strong>স্ট্যাটাস:</strong> <span class="status-active">একটিভ ✅</span></p>
+            <p><strong>পোর্ট:</strong> 5000</p>
+            <p><strong>ফাংশনালিটি:</strong></p>
+            <ul>
+                <li>API এন্ডপয়েন্টস</li>
+                <li>ডাটাবেস কানেকশন</li>
+                <li>AI মডেল ইন্টিগ্রেশন</li>
+                <li>ভয়েস প্রসেসিং</li>
+                <li>ফাইল আপলোড/ডাউনলোড</li>
+            </ul>
+        </div>
+
+        <h3>2. AI সার্ভার (server/ai-server/app.py)</h3>
+        <div class="server-info">
+            <p><strong>স্ট্যাটাস:</strong> <span class="status-active">একটিভ ✅</span></p>
+            <p><strong>পোর্ট:</strong> 5001</p>
+            <p><strong>ফাংশনালিটি:</strong></p>
+            <ul>
+                <li>AI এজেন্ট ম্যানেজমেন্ট</li>
+                <li>মডেল প্রভাইডার ইন্টিগ্রেশন</li>
+                <li>প্রম্পট প্রসেসিং</li>
+                <li>রেসপন্স জেনারেশন</li>
+            </ul>
+        </div>
+
+        <h3>3. ভয়েস সার্ভার (server/voice-server/app.py)</h3>
+        <div class="server-info">
+            <p><strong>স্ট্যাটাস:</strong> <span class="status-active">একটিভ ✅</span></p>
+            <p><strong>পোর্ট:</strong> 5002</p>
+            <p><strong>ফাংশনালিটি:</strong></p>
+            <ul>
+                <li>টেক্সট-টু-স্পিচ (TTS)</li>
+                <li>স্পিচ-টু-টেক্সট (STT)</li>
+                <li>ভয়েস মডেল ম্যানেজমেন্ট</li>
+                <li>অডিও প্রসেসিং</li>
+            </ul>
+        </div>
+
+        <h3>4. এডমিন প্যানেল (admin/)</h3>
+        <div class="server-info">
+            <p><strong>স্ট্যাটাস:</strong> <span class="status-active">একটিভ ✅</span></p>
+            <p><strong>পোর্ট:</strong> 3000</p>
+            <p><strong>ফাংশনালিটি:</strong></p>
+            <ul>
+                <li>ড্যাশবোর্ড</li>
+                <li>ইউজার ম্যানেজমেন্ট</li>
+                <li>সিস্টেম কনফিগারেশন</li>
+                <li>মডেল ম্যানেজমেন্ট</li>
+                <li>লগ ভিউয়ার</li>
+            </ul>
+        </div>
+
+        <h2>🗄️ ডাটাবেজ স্ট্রাকচার</h2>
+        <div class="database-info">
+            <p><strong>মোট ডাটাবেজ:</strong> ২টি</p>
+        </div>
+
+        <h3>1. SQLite ডাটাবেজ (database/main.db)</h3>
+        <div class="database-info">
+            <p><strong>টেবিলসমূহ:</strong></p>
+            <ul>
+                <li><strong>users:</strong> ইউজার ইনফরমেশন</li>
+                <li><strong>conversations:</strong> চ্যাট হিস্টরি</li>
+                <li><strong>models:</strong> AI মডেল কনফিগারেশন</li>
+                <li><strong>settings:</strong> সিস্টেম সেটিংস</li>
+                <li><strong>logs:</strong> সিস্টেম লগ</li>
+            </ul>
+        </div>
+
+        <h3>2. Redis ক্যাশ (cache)</h3>
+        <div class="database-info">
+            <p><strong>ব্যবহার:</strong></p>
+            <ul>
+                <li>সেশন স্টোরেজ</li>
+                <li>টেম্পোরারি ডাটা</li>
+                <li>ক্যাশিং</li>
+                <li>রিয়েল-টাইম ডাটা</li>
+            </ul>
+        </div>
+
+        <h2>📦 ডিপেন্ডেন্সি রিকোয়ারমেন্টস</h2>
+
+        <h3>Python ডিপেন্ডেন্সি (server/requirements.txt)</h3>
+        <div class="dependency-list">
+            <ul>
+                <li><strong>Flask:</strong> 2.3.3 - ওয়েব ফ্রেমওয়ার্ক</li>
+                <li><strong>SQLAlchemy:</strong> 2.0.21 - ডাটাবেস ORM</li>
+                <li><strong>redis:</strong> 4.6.0 - Redis ক্লায়েন্ট</li>
+                <li><strong>requests:</strong> 2.31.0 - HTTP ক্লায়েন্ট</li>
+                <li><strong>openai:</strong> 0.28.1 - OpenAI API</li>
+                <li><strong>anthropic:</strong> 0.7.8 - Anthropic API</li>
+                <li><strong>gTTS:</strong> 2.3.2 - Google TTS</li>
+                <li><strong>pydub:</strong> 0.25.1 - অডিও প্রসেসিং</li>
+                <li><strong>soundfile:</strong> 0.12.1 - অডিও ফাইল হ্যান্ডলিং</li>
+                <li><strong>torch:</strong> 2.0.1 - PyTorch</li>
+                <li><strong>TTS:</strong> 0.17.6 - Coqui TTS</li>
+                <li><strong>flask-cors:</strong> 4.0.0 - CORS সাপোর্ট</li>
+                <li><strong>python-dotenv:</strong> 1.0.0 - এনভায়রনমেন্ট ভ্যারিয়েবল</li>
+            </ul>
+        </div>
+
+        <h3>Node.js ডিপেন্ডেন্সি (admin/package.json)</h3>
+        <div class="dependency-list">
+            <ul>
+                <li><strong>Next.js:</strong> 14.0.0 - React ফ্রেমওয়ার্ক</li>
+                <li><strong>React:</strong> 18.2.0 - UI লাইব্রেরি</li>
+                <li><strong>TypeScript:</strong> 5.2.2 - টাইপ সেফটি</li>
+                <li><strong>Tailwind CSS:</strong> 3.3.5 - CSS ফ্রেমওয়ার্ক</li>
+                <li><strong>Axios:</strong> 1.6.0 - HTTP ক্লায়েন্ট</li>
+                <li><strong>Chart.js:</strong> 4.4.0 - চার্ট লাইব্রেরি</li>
+            </ul>
+        </div>
+
+        <h2>🚀 রান করার পদ্ধতি</h2>
+
+        <h3>1. মেইন সার্ভার রান</h3>
+        <div class="code-block">
+            # টার্মিনাল ১
+            cd server
+            pip install -r requirements.txt
+            python app.py
+        </div>
+
+        <h3>2. AI সার্ভার রান</h3>
+        <div class="code-block">
+            # টার্মিনাল ২
+            cd server/ai-server
+            python app.py
+        </div>
+
+        <h3>3. ভয়েস সার্ভার রান</h3>
+        <div class="code-block">
+            # টার্মিনাল ৩
+            cd server/voice-server
+            python app.py
+        </div>
+
+        <h3>4. এডমিন প্যানেল রান</h3>
+        <div class="code-block">
+            # টার্মিনাল ৪
+            cd admin
+            npm install
+            npm run dev
+        </div>
+
+        <h2>⚙️ সার্ভার কনফিগারেশন</h2>
+
+        <h3>প্রোডাকশন ডেপ্লয়মেন্ট</h3>
+        <div class="deployment-info">
+            <p><strong>সার্ভার রিকোয়ারমেন্টস:</strong></p>
+            <ul>
+                <li><strong>CPU:</strong> 4+ কোর</li>
+                <li><strong>RAM:</strong> 8GB+</li>
+                <li><strong>Storage:</strong> 50GB+ SSD</li>
+                <li><strong>OS:</strong> Ubuntu 20.04+ / CentOS 8+</li>
+            </ul>
+        </div>
+
+        <h3>এনভায়রনমেন্ট ভ্যারিয়েবলস</h3>
+        <div class="code-block">
+            # .env ফাইল
+            OPENAI_API_KEY=your_openai_key
+            ANTHROPIC_API_KEY=your_anthropic_key
+            ELEVENLABS_API_KEY=your_elevenlabs_key
+            DATABASE_URL=sqlite:///database/main.db
+            REDIS_URL=redis://localhost:6379
+            FLASK_SECRET_KEY=your_secret_key
+        </div>
+
+        <h2>🔗 সার্ভার ইন্টিগ্রেশন</h2>
+        <div class="success">
+            <p><strong>✅ এডমিন প্যানেল সার্ভারের সাথে সংযুক্ত</strong></p>
+            <p>এডমিন প্যানেল মেইন সার্ভারের API এন্ডপয়েন্টস ব্যবহার করে ডাটা এক্সচেঞ্জ করে।</p>
+        </div>
+
+        <h2>📱 এডমিন প্যানেল পেজসমূহ</h2>
+        <table>
+            <tr>
+                <th>পেজ</th>
+                <th>স্ট্যাটাস</th>
+                <th>ফাংশনালিটি</th>
+            </tr>
+            <tr>
+                <td>ড্যাশবোর্ড</td>
+                <td class="status-active">একটিভ</td>
+                <td>সিস্টেম ওভারভিউ, স্ট্যাটিসটিক্স</td>
+            </tr>
+            <tr>
+                <td>ইউজার ম্যানেজমেন্ট</td>
+                <td class="status-active">একটিভ</td>
+                <td>ইউজার CRUD অপারেশন</td>
+            </tr>
+            <tr>
+                <td>মডেল কনফিগারেশন</td>
+                <td class="status-active">একটিভ</td>
+                <td>AI মডেল সেটিংস</td>
+            </tr>
+            <tr>
+                <td>সিস্টেম লগ</td>
+                <td class="status-active">একটিভ</td>
+                <td>লগ ভিউ এবং ফিল্টার</td>
+            </tr>
+            <tr>
+                <td>ভয়েস সেটিংস</td>
+                <td class="status-planning">প্লানিং</td>
+                <td>TTS/STT কনফিগারেশন</td>
+            </tr>
+        </table>
+
+        <h2>⚠️ গুরুত্বপূর্ণ নোটস</h2>
+        <div class="warning">
+            <p><strong>🔄 ভয়েস মডেল ডাউনলোড:</strong></p>
+            <p>Coqui TTS মডেলগুলো ম্যানুয়ালি ডাউনলোড করতে হবে। মডেল ডাউনলোডার ফাংশন এখনও ইমপ্লিমেন্ট হয়নি।</p>
+        </div>
+
+        <div class="warning">
+            <p><strong>🔑 API কীস:</strong></p>
+            <p>সকল API কীস (.env ফাইলে) সেট করতে হবে প্রোডাকশনে রান করার আগে।</p>
+        </div>
+
+        <div class="success">
+            <p><strong>✅ সিস্টেম রেডি:</strong></p>
+            <p>সকল সার্ভার এবং ডিপেন্ডেন্সি সঠিকভাবে কনফিগার করা আছে। সিস্টেম প্রোডাকশনে রান করার জন্য প্রস্তুত।</p>
+        </div>
+
+        <h2>📋 পরবর্তী পদক্ষেপ</h2>
+        <ol>
+            <li>ভয়েস মডেল ডাউনলোডার ইমপ্লিমেন্ট করুন</li>
+            <li>এডমিন প্যানেলে ভয়েস সেটিংস পেজ যোগ করুন</li>
+            <li>প্রোডাকশন সার্ভারে ডেপ্লয় করুন</li>
+            <li>SSL সার্টিফিকেট কনফিগার করুন</li>
+            <li>ব্যাকআপ সিস্টেম সেটআপ করুন</li>
+        </ol>
+    </div>
+</body>
+
+</html>

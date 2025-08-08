@@ -1,0 +1,39 @@
+# ZombieCoder Provider API Keys - Free Tier Priority
+# Copy this file to .env and add your API keys
+
+# Local
+OLLAMA_HOST=http://localhost:11434
+
+# Free External APIs (No API keys needed for most)
+# Wikipedia: Free (No API key needed)
+# Currency: Free (No API key needed)
+# IP Info: Free (No API key needed)
+# Joke API: Free (No API key needed)
+# Quote API: Free (No API key needed)
+# Country Info: Free (No API key needed)
+
+# Free External APIs (API keys needed)
+OPENWEATHER_API_KEY=your-openweather-key
+NEWS_API_KEY=your-news-api-key
+
+# Free Tier Cloud Providers (Priority Order)
+GROQ_API_KEY=your-groq-key
+HUGGINGFACE_API_KEY=your-hf-key
+DEEPINFRA_API_KEY=your-deepinfra-key
+TOGETHER_API_KEY=your-together-key
+OPENROUTER_API_KEY=your-openrouter-key
+AI21_API_KEY=your-ai21-key
+MISTRAL_API_KEY=your-mistral-key
+REPLICATE_API_KEY=your-replicate-key
+OPENAI_API_KEY=your-openai-key
+
+# Additional Providers
+ANTHROPIC_API_KEY=your-anthropic-key
+GOOGLE_API_KEY=your-google-key
+AZURE_OPENAI_API_KEY=your-azure-key
+COHERE_API_KEY=your-cohere-key
+PERPLEXITY_API_KEY=your-perplexity-key
+DEEPSEEK_API_KEY=your-deepseek-key
+GOOGLE_GEMINI_API_KEY=your-gemini-key
+CLAUDE_API_KEY=your-claude-key
+REPLIT_API_KEY=your-replit-key

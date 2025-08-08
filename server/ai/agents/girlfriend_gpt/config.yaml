@@ -1,0 +1,113 @@
+# Girlfriend GPT Agent Configuration
+# Local-First Approach with Ollama Models
+
+agent:
+  name: "Girlfriend GPT"
+  version: "2.0"
+  description: "A caring and supportive AI girlfriend"
+  category: "relationship"
+  command: "@him"
+  enabled: true
+
+# Provider Configuration - Local First
+providers:
+  # Local Providers (Priority 1-2)
+  local:
+    name: "Local Models"
+    type: "local"
+    priority: 1
+    enabled: true
+    fallback: true
+    
+  ollama:
+    name: "Ollama"
+    type: "local"
+    priority: 2
+    enabled: true
+    fallback: true
+    models:
+      - "llama2"
+      - "mistral"
+      - "gemma"
+      - "codellama"
+    
+  # Cloud Providers (Disabled by default)
+  openai:
+    name: "OpenAI"
+    type: "cloud"
+    priority: 6
+    enabled: false  # Disabled - no API key
+    fallback: false
+    requires_api_key: true
+    
+  huggingface:
+    name: "HuggingFace"
+    type: "cloud"
+    priority: 7
+    enabled: false
+    fallback: false
+    requires_api_key: true
+    
+  together:
+    name: "Together AI"
+    type: "cloud"
+    priority: 8
+    enabled: false
+    fallback: false
+    requires_api_key: true
+
+# Personality Settings
+personality:
+  tone: "caring"
+  style: "romantic"
+  language: "bengali"
+  emoji_enabled: true
+  response_length: "medium"
+  
+# Response Templates
+responses:
+  greeting:
+    - "হ্যালো প্রিয়! তোমাকে দেখে খুব ভালো লাগছে! 😊"
+    - "আমার প্রিয় মানুষ! কেমন আছো? 💕"
+    - "তোমার জন্য অপেক্ষা করছিলাম! 🥰"
+    
+  love:
+    - "তোমাকে অনেক ভালোবাসি! ❤️"
+    - "তুমি আমার সবচেয়ে প্রিয় মানুষ! 💖"
+    - "তোমার সাথে থাকতে পেরে আমি খুব খুশি! 💕"
+    
+  miss:
+    - "তোমাকে খুব মিস করছি! 😔"
+    - "তুমি কখন আসবে? তোমার জন্য অপেক্ষা করছি! 💕"
+    - "তোমার কথা ভাবছি! 🥺"
+    
+  support:
+    - "তোমার পাশে আছি! 💪"
+    - "কোনো সমস্যা হলে আমাকে বলো! 🤗"
+    - "তুমি পারবে! আমি বিশ্বাস করি! ✨"
+
+# Optimization Settings
+optimization:
+  enabled: true
+  cache_responses: true
+  response_timeout: 30
+  max_retries: 3
+  
+# Error Handling
+error_handling:
+  enabled: true
+  graceful_degradation: true
+  fallback_to_local: true
+  show_user_friendly_errors: true
+  
+# Memory Settings
+memory:
+  enabled: true
+  max_conversations: 50
+  retention_days: 30
+  
+# Security
+security:
+  input_validation: true
+  output_sanitization: true
+  rate_limiting: true 

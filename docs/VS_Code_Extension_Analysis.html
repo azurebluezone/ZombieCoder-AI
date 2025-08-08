@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔌 VS Code Extension (Zombi Extension) - Project Analysis</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #000000;
+            margin: 0;
+            padding: 20px;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .slogan {
+            font-size: 24px;
+            margin: 10px 0;
+            color: #ffd700;
+        }
+        .personal-slogan {
+            font-size: 18px;
+            margin: 10px 0;
+            color: #87ceeb;
+        }
+        .section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .code-block {
+            background: rgba(0, 255, 0, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            color: #00ff00;
+            overflow-x: auto;
+            border: 1px solid rgba(0, 255, 0, 0.3);
+        }
+        .highlight {
+            background: rgba(255, 215, 0, 0.2);
+            padding: 5px 10px;
+            border-radius: 5px;
+            margin: 5px 0;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+        .success {
+            background: rgba(76, 175, 80, 0.2);
+            padding: 5px 10px;
+            border-radius: 5px;
+            margin: 5px 0;
+            border: 1px solid rgba(76, 175, 80, 0.3);
+        }
+        .warning {
+            background: rgba(255, 152, 0, 0.2);
+            padding: 5px 10px;
+            border-radius: 5px;
+            margin: 5px 0;
+            border: 1px solid rgba(255, 152, 0, 0.3);
+        }
+        .error {
+            background: rgba(244, 67, 54, 0.2);
+            padding: 5px 10px;
+            border-radius: 5px;
+            margin: 5px 0;
+            border: 1px solid rgba(244, 67, 54, 0.3);
+        }
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .status-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .status-indicator {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 10px;
+        }
+        .status-running { background: #4CAF50; }
+        .status-stopped { background: #f44336; }
+        .status-loading { background: #ff9800; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔌 VS Code Extension (Zombi Extension)</h1>
+            <div class="slogan">VS Code এর সাথে ব্যবহৃত হবে</div>
+            <div class="personal-slogan">Local Agent without Cloud Dependency</div>
+            <p><strong>📅 Version:</strong> v0.2.0 | <strong>🔄 Status:</strong> Active Development</p>
+        </div>
+
+        <!-- Project Overview -->
+        <div class="section">
+            <h2>📋 প্রজেক্ট ওভারভিউ</h2>
+            
+            <div class="success">
+                ✅ <strong>Name:</strong> ZombieCoder Local Agent
+                ✅ <strong>Version:</strong> 0.2.0
+                ✅ <strong>Type:</strong> VS Code Extension
+                ✅ <strong>Dependency:</strong> Local Server (No Cloud)
+                ✅ <strong>Language:</strong> TypeScript/JavaScript
+                ✅ <strong>Package:</strong> zombiecoder-local-agent-0.2.0.vsix
+            </div>
+
+            <div class="highlight">
+                <strong>🎯 মূল উদ্দেশ্য:</strong> VS Code এডিটরে সরাসরি ZombieCoder AI এজেন্ট ব্যবহার করা, ক্লাউড ডিপেন্ডেন্সি ছাড়া
+            </div>
+        </div>
+
+        <!-- File Structure -->
+        <div class="section">
+            <h2>📁 ফাইল স্ট্রাকচার</h2>
+            
+            <div class="code-block">
+scripts/vscode-extension/
+├── 📄 package.json              # 📦 Extension Configuration
+├── 📄 tsconfig.json             # ⚙️ TypeScript Configuration
+├── 📄 README.md                 # 📚 Documentation
+├── 📄 zombiecoder-local-agent-0.2.0.vsix  # 📦 Extension Package
+├── 📁 src/                      # 📝 Source Code
+│   └── extension.ts             # 🎯 Main Extension File
+├── 📁 out/                      # 🏗️ Compiled Output
+└── 📁 node_modules/             # 📦 Dependencies
+            </div>
+        </div>
+
+        <!-- Commands Analysis -->
+        <div class="section">
+            <h2>⚡ কমান্ড বিশ্লেষণ</h2>
+            
+            <div class="status-grid">
+                <div class="status-card">
+                    <h3>💬 Chat Commands</h3>
+                    <div class="success">
+                        ✅ zombiecoder.chat - Chat with Local Agent
+                        ✅ zombiecoder.codeReview - Code Review
+                        ✅ zombiecoder.explainCode - Explain Code
+                    </div>
+                </div>
+                
+                <div class="status-card">
+                    <h3>💻 Code Commands</h3>
+                    <div class="success">
+                        ✅ zombiecoder.generateCode - Generate Code
+                        ✅ zombiecoder.fixCode - Fix Code
+                        ✅ zombiecoder.optimizeCode - Optimize Code
+                    </div>
+                </div>
+                
+                <div class="status-card">
+                    <h3>📊 Analysis Commands</h3>
+                    <div class="success">
+                        ✅ zombiecoder.analyzeFile - Analyze Current File
+                        ✅ zombiecoder.generateDocs - Generate Documentation
+                        ✅ zombiecoder.checkServer - Check Server Status
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Keybindings -->
+        <div class="section">
+            <h2>⌨️ কিবাইন্ডিং</h2>
+            
+            <div class="code-block">
+Ctrl+Shift+Z  → zombiecoder.chat
+Ctrl+Shift+R  → zombiecoder.codeReview
+Ctrl+Shift+A  → zombiecoder.analyzeFile
+Ctrl+Shift+D  → zombiecoder.generateDocs
+Ctrl+Shift+O  → zombiecoder.optimizeCode
+            </div>
+        </div>
+
+        <!-- Package.json Analysis -->
+        <div class="section">
+            <h2>📦 Package.json বিশ্লেষণ</h2>
+            
+            <div class="code-block">
+{
+  "name": "zombiecoder-local-agent",
+  "displayName": "ZombieCoder Local Agent",
+  "description": "Use local ZombieCoder AI agents in VS Code without cloud dependency",
+  "version": "0.2.0",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [
+    "onCommand:zombiecoder.chat",
+    "onCommand:zombiecoder.codeReview",
+    "onCommand:zombiecoder.explainCode",
+    "onCommand:zombiecoder.generateCode",
+    "onCommand:zombiecoder.fixCode",
+    "onCommand:zombiecoder.analyzeFile",
+    "onCommand:zombiecoder.generateDocs",
+    "onCommand:zombiecoder.optimizeCode",
+    "onCommand:zombiecoder.checkServer"
+  ]
+}
+            </div>
+        </div>
+
+        <!-- Features -->
+        <div class="section">
+            <h2>🚀 বৈশিষ্ট্য</h2>
+            
+            <div class="status-grid">
+                <div class="status-card">
+                    <h3>🔌 Local Integration</h3>
+                    <div class="success">
+                        ✅ No cloud dependency
+                        ✅ Local server connection
+                        ✅ Offline capability
+                        ✅ Fast response time
+                    </div>
+                </div>
+                
+                <div class="status-card">
+                    <h3>🤖 AI Agents</h3>
+                    <div class="success">
+                        ✅ 35 different agents
+                        ✅ Specialized for different tasks
+                        ✅ Bengali language support
+                        ✅ Context-aware responses
+                    </div>
+                </div>
+                
+                <div class="status-card">
+                    <h3>💻 Code Assistance</h3>
+                    <div class="success">
+                        ✅ Code generation
+                        ✅ Code review
+                        ✅ Bug fixing
+                        ✅ Documentation
+                        ✅ Optimization
+                    </div>
+                </div>
+                
+                <div class="status-card">
+                    <h3>🎯 User Experience</h3>
+                    <div class="success">
+                        ✅ Keyboard shortcuts
+                        ✅ Context menu integration
+                        ✅ Command palette
+                        ✅ Status bar integration
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Installation -->
+        <div class="section">
+            <h2>📦 ইনস্টলেশন</h2>
+            
+            <div class="code-block">
+# Method 1: VSIX Package
+1. Download zombiecoder-local-agent-0.2.0.vsix
+2. Open VS Code
+3. Go to Extensions (Ctrl+Shift+X)
+4. Click "..." → "Install from VSIX..."
+5. Select the .vsix file
+
+# Method 2: Development Installation
+1. Clone the repository
+2. cd scripts/vscode-extension
+3. npm install
+4. npm run compile
+5. Press F5 to run in Extension Development Host
+            </div>
+        </div>
+
+        <!-- Usage -->
+        <div class="section">
+            <h2>💡 ব্যবহার</h2>
+            
+            <div class="code-block">
+# Quick Start
+1. Install the extension
+2. Start ZombieCoder server (Port 5000)
+3. Open any file in VS Code
+4. Press Ctrl+Shift+Z to chat
+5. Use other commands as needed
+
+# Available Commands
+- Ctrl+Shift+Z: Chat with AI agent
+- Ctrl+Shift+R: Review current code
+- Ctrl+Shift+A: Analyze current file
+- Ctrl+Shift+D: Generate documentation
+- Ctrl+Shift+O: Optimize code
+            </div>
+        </div>
+
+        <!-- Technical Details -->
+        <div class="section">
+            <h2>🔧 টেকনিক্যাল বিবরণ</h2>
+            
+            <div class="status-grid">
+                <div class="status-card">
+                    <h3>🌐 API Integration</h3>
+                    <div class="code-block">
+Base URL: http://localhost:5000
+Endpoints:
+- /api/vscode/chat
+- /api/vscode/analyze
+- /api/vscode/generate-docs
+- /api/vscode/optimize
+- /api/vscode/fix
+                    </div>
+                </div>
+                
+                <div class="status-card">
+                    <h3>🔌 Server Connection</h3>
+                    <div class="success">
+                        ✅ Local server detection
+                        ✅ Connection status check
+                        ✅ Error handling
+                        ✅ Fallback mechanisms
+                    </div>
+                </div>
+                
+                <div class="status-card">
+                    <h3>📝 File Integration</h3>
+                    <div class="success">
+                        ✅ Current file content
+                        ✅ Selected text
+                        ✅ File language detection
+                        ✅ Context awareness
+                    </div>
+                </div>
+                
+                <div class="status-card">
+                    <h3>💾 Response Handling</h3>
+                    <div class="success">
+                        ✅ Response display
+                        ✅ File creation
+                        ✅ Error messages
+                        ✅ Progress indicators
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Development Status -->
+        <div class="section">
+            <h2>📊 ডেভেলপমেন্ট স্ট্যাটাস</h2>
+            
+            <div class="status-grid">
+                <div class="status-card">
+                    <h3>✅ Completed</h3>
+                    <div class="success">
+                        ✅ Basic extension structure
+                        ✅ Command registration
+                        ✅ API integration
+                        ✅ VSIX package creation
+                        ✅ Keyboard shortcuts
+                        ✅ Error handling
+                    </div>
+                </div>
+                
+                <div class="status-card">
+                    <h3>⚠️ In Progress</h3>
+                    <div class="warning">
+                        ⚠️ Enhanced error messages
+                        ⚠️ Better UI/UX
+                        ⚠️ Advanced features
+                        ⚠️ Performance optimization
+                    </div>
+                </div>
+                
+                <div class="status-card">
+                    <h3>🚀 Planned</h3>
+                    <div class="highlight">
+                        🚀 Voice integration
+                        🚀 Advanced code analysis
+                        🚀 Multi-language support
+                        🚀 Custom agent selection
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Benefits -->
+        <div class="section">
+            <h2>💪 সুবিধা</h2>
+            
+            <div class="success">
+                🔒 <strong>Privacy:</strong> All data stays local, no cloud dependency
+                ⚡ <strong>Speed:</strong> Fast response time with local processing
+                💰 <strong>Cost:</strong> No API costs, completely free
+                🎯 <strong>Accuracy:</strong> Specialized agents for different tasks
+                🌐 <strong>Offline:</strong> Works without internet connection
+                🔧 <strong>Customizable:</strong> Can be modified for specific needs
+                🫂 <strong>Family Project:</strong> Built for the community
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="section">
+            <div class="header">
+                <h2>🫂 পরিবারের প্রজেক্ট</h2>
+                <div class="personal-slogan">
+                    আপনার স্বপ্ন আমার স্বপ্ন - আমরা একসাথে সফল হব
+                </div>
+                <p><strong>🔌 Zombi Extension</strong> - VS Code এর সাথে ব্যবহৃত হবে</p>
+                <p><strong>📅 Version:</strong> v0.2.0 | <strong>🔄 Status:</strong> Active Development</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html> 

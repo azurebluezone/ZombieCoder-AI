@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZombieCoder AI - Database Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            margin-right: 15px;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: white;
+        }
+
+        .agents-icon { background: linear-gradient(45deg, #ff6b6b, #ee5a24); }
+        .providers-icon { background: linear-gradient(45deg, #4ecdc4, #44a08d); }
+        .system-icon { background: linear-gradient(45deg, #45b7d1, #96c93d); }
+        .database-icon { background: linear-gradient(45deg, #f093fb, #f5576c); }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .data-table th {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .data-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .data-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-active { background: #d4edda; color: #155724; }
+        .status-inactive { background: #f8d7da; color: #721c24; }
+
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧠 ZombieCoder AI Database Dashboard</h1>
+            <p>ডাইনামিক AI সিস্টেম মনিটরিং ও ম্যানেজমেন্ট</p>
+        </div>
+
+        <div class="dashboard-grid">
+            <!-- Agents Card -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon agents-icon">🤖</div>
+                    <div>
+                        <div class="card-title">AI এজেন্টসমূহ</div>
+                        <div style="color: #666;">35টি সক্রিয় এজেন্ট</div>
+                    </div>
+                </div>
+                
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>এজেন্ট নাম</th>
+                            <th>ধরন</th>
+                            <th>স্ট্যাটাস</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>ZombieCoder</strong><br><small>মাস্টার এজেন্ট</small></td>
+                            <td>Master</td>
+                            <td><span class="status-badge status-active">Active</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>System Diagnoser</strong><br><small>সিস্টেম ডায়াগনস্টিক</small></td>
+                            <td>System</td>
+                            <td><span class="status-badge status-active">Active</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Personal Agent</strong><br><small>পারসোনাল সহায়ক</small></td>
+                            <td>Personal</td>
+                            <td><span class="status-badge status-active">Active</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Pro Coder</strong><br><small>কোডিং বিশেষজ্ঞ</small></td>
+                            <td>Programming</td>
+                            <td><span class="status-badge status-active">Active</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Providers Card -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon providers-icon">🔌</div>
+                    <div>
+                        <div class="card-title">AI প্রোভাইডার</div>
+                        <div style="color: #666;">23টি প্রোভাইডার</div>
+                    </div>
+                </div>
+                
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>প্রোভাইডার</th>
+                            <th>ধরন</th>
+                            <th>স্ট্যাটাস</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Ollama (Local)</strong><br><small>লোকাল LLM</small></td>
+                            <td>Local</td>
+                            <td><span class="status-badge status-active">Active</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>OpenAI GPT-4</strong><br><small>ক্লাউড LLM</small></td>
+                            <td>Paid</td>
+                            <td><span class="status-badge status-inactive">Inactive</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Anthropic Claude</strong><br><small>ক্লাউড LLM</small></td>
+                            <td>Paid</td>
+                            <td><span class="status-badge status-inactive">Inactive</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>TogetherAI</strong><br><small>ফলব্যাক LLM</small></td>
+                            <td>Fallback</td>
+                            <td><span class="status-badge status-inactive">Inactive</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- System Status Card -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon system-icon">⚙️</div>
+                    <div>
+                        <div class="card-title">সিস্টেম স্ট্যাটাস</div>
+                        <div style="color: #666;">8টি সার্ভার</div>
+                    </div>
+                </div>
+                
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>সার্ভার</th>
+                            <th>পোর্ট</th>
+                            <th>স্ট্যাটাস</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Main Server</strong></td>
+                            <td>5000</td>
+                            <td><span class="status-badge status-active">Running</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Admin Panel</strong></td>
+                            <td>3000</td>
+                            <td><span class="status-badge status-active">Running</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Voice Server</strong></td>
+                            <td>5001</td>
+                            <td><span class="status-badge status-active">Running</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>MySQL Database</strong></td>
+                            <td>3306</td>
+                            <td><span class="status-badge status-active">Running</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Database Card -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon database-icon">💾</div>
+                    <div>
+                        <div class="card-title">ডাটাবেস</div>
+                        <div style="color: #666;">12টি টেবিল</div>
+                    </div>
+                </div>
+                
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>টেবিল নাম</th>
+                            <th>রেকর্ড</th>
+                            <th>স্ট্যাটাস</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>agents</strong></td>
+                            <td>35</td>
+                            <td><span class="status-badge status-active">Active</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>providers</strong></td>
+                            <td>23</td>
+                            <td><span class="status-badge status-active">Active</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>conversations</strong></td>
+                            <td>156</td>
+                            <td><span class="status-badge status-active">Active</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>system_logs</strong></td>
+                            <td>234</td>
+                            <td><span class="status-badge status-active">Active</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px;">
+            <button class="btn" onclick="refreshData()">🔄 ডেটা রিফ্রেশ</button>
+            <button class="btn" onclick="exportData()">📊 ডেটা এক্সপোর্ট</button>
+            <button class="btn" onclick="showSystemInfo()">ℹ️ সিস্টেম তথ্য</button>
+        </div>
+    </div>
+
+    <script>
+        // Database configuration
+        const dbConfig = {
+            host: '127.0.0.1',
+            port: 3306,
+            database: 'modelsraver',
+            user: 'root',
+            password: ''
+        };
+
+        // Sample data from modelsraver.sql
+        const agents = [
+            { id: 35, name: 'zombiecoder', display_name: 'ZombieCoder', personality: 'সর্বোচ্চ মানবিক, সহানুভূতিশীল, দক্ষ', category: 'master', status: 'active' },
+            { id: 11, name: 'system_diagnoser', display_name: 'System Diagnoser', personality: 'বাগ-সচেতন, প্রফেশনাল, যুক্তিপূর্ণ', category: 'system', status: 'active' },
+            { id: 14, name: 'personal_agent', display_name: 'Personal Agent', personality: 'যুক্তিবাদী, বাস্তবঘনিষ্ঠ, বিশ্বাসযোগ্য', category: 'personal', status: 'active' },
+            { id: 18, name: 'procoder', display_name: 'Pro Coder', personality: 'প্রফেশনাল, কনসিস, বিশ্লেষণধর্মী', category: 'programming', status: 'active' }
+        ];
+
+        const providers = [
+            { id: 1, name: 'ollama', display_name: 'Ollama (Local)', type: 'local', category: 'llm', status: 'active' },
+            { id: 13, name: 'openai', display_name: 'OpenAI GPT-4', type: 'paid', category: 'llm', status: 'inactive' },
+            { id: 14, name: 'anthropic', display_name: 'Anthropic Claude', type: 'paid', category: 'llm', status: 'inactive' },
+            { id: 22, name: 'together_ai', display_name: 'TogetherAI (Fallback)', type: 'fallback', category: 'llm', status: 'inactive' }
+        ];
+
+        function refreshData() {
+            alert('ডেটা সফলভাবে রিফ্রেশ করা হয়েছে!');
+        }
+
+        function exportData() {
+            const data = {
+                database_config: dbConfig,
+                agents: agents,
+                providers: providers,
+                timestamp: new Date().toISOString()
+            };
+            
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'zombiecoder_dashboard_data.json';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function showSystemInfo() {
+            alert(`MySQL Configuration:\nHost: ${dbConfig.host}\nPort: ${dbConfig.port}\nDatabase: ${dbConfig.database}\nUser: ${dbConfig.user}`);
+        }
+    </script>
+</body>
+</html>

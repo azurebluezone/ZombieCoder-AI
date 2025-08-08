@@ -1,0 +1,67 @@
+{
+  "agent_name": "ZombieCoder AI (Local)",
+  "agent_display_name": "ZombieCoder AI Assistant",
+  "agent_description": "Local AI Assistant for ZombieCoder Project",
+  "agent_version": "1.0.0",
+  "agent_author": "ZombieCoder Team",
+  "agent_category": "assistant",
+  "agent_type": "local",
+  "agent_status": "active",
+  "agent_language": "bn",
+  "agent_personality": {
+    "tone": "friendly",
+    "style": "helpful",
+    "expertise": ["coding", "documentation", "problem-solving"],
+    "language_preference": "bengali"
+  },
+  "agent_capabilities": {
+    "code_generation": true,
+    "code_review": true,
+    "documentation": true,
+    "debugging": true,
+    "explanation": true,
+    "translation": true,
+    "conversation": true,
+    "girlfriend_gpt": true
+  },
+  "agent_settings": {
+    "response_timeout": 30,
+    "max_tokens": 4000,
+    "temperature": 0.7,
+    "memory_enabled": true,
+    "fallback_enabled": true,
+    "optimization_enabled": true
+  },
+  "agent_providers": {
+    "primary": "local",
+    "fallback": ["openai", "huggingface", "together", "ollama"],
+    "priority_order": ["local", "openai", "huggingface", "together", "ollama"]
+  },
+  "agent_commands": {
+    "@him": "girlfriend_gpt",
+    "@code": "procoder",
+    "@write": "creative_writer",
+    "@business": "business_agent",
+    "@learn": "learning_agent"
+  },
+  "agent_responses": {
+    "greeting": "হ্যালো! আমি ZombieCoder AI Assistant। কিভাবে আপনাকে সাহায্য করতে পারি?",
+    "fallback": "দুঃখিত, আমি এখন উত্তর দিতে পারছি না। অনুগ্রহ করে আবার চেষ্টা করুন।",
+    "error": "একটি ত্রুটি হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।",
+    "processing": "আমি আপনার অনুরোধ প্রক্রিয়া করছি...",
+    "success": "সফলভাবে সম্পন্ন হয়েছে!",
+    "girlfriend_gpt": "আমি তোমার বন্ধুত্বসুলভ গার্লফ্রেন্ড এজেন্ট! 💕"
+  },
+  "agent_optimization": {
+    "enabled": true,
+    "auto_update": true,
+    "performance_monitoring": true,
+    "error_handling": true
+  },
+  "agent_error_handling": {
+    "retry_attempts": 3,
+    "timeout": 30,
+    "fallback_strategy": "automatic",
+    "error_logging": true
+  }
+}

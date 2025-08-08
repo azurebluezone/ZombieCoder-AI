@@ -1,0 +1,141 @@
+# ZombieCoder AI Providers Configuration
+# This file configures all AI providers with fallback mechanisms
+
+providers:
+  # OpenAI Provider
+  openai:
+    name: "OpenAI"
+    type: "cloud"
+    priority: 1
+    enabled: true
+    config:
+      api_url: "https://api.openai.com/v1"
+      models:
+        - "gpt-3.5-turbo"
+        - "gpt-4"
+        - "gpt-4-turbo"
+      max_tokens: 4000
+      temperature: 0.7
+    fallback_to: ["anthropic", "local", "groq"]
+    
+  # Anthropic Provider
+  anthropic:
+    name: "Anthropic"
+    type: "cloud"
+    priority: 2
+    enabled: true
+    config:
+      api_url: "https://api.anthropic.com"
+      models:
+        - "claude-3-sonnet"
+        - "claude-3-opus"
+        - "claude-3-haiku"
+      max_tokens: 4000
+      temperature: 0.7
+    fallback_to: ["openai", "local", "groq"]
+    
+  # Local Models Provider
+  local:
+    name: "Local Models"
+    type: "local"
+    priority: 3
+    enabled: true
+    config:
+      api_url: "http://localhost:11434"  # Ollama
+      models:
+        - "llama2"
+        - "mistral"
+        - "codellama"
+        - "llama2:13b"
+      max_tokens: 2000
+      temperature: 0.7
+    fallback_to: ["openai", "anthropic", "groq"]
+    
+  # Groq Provider
+  groq:
+    name: "Groq"
+    type: "cloud"
+    priority: 4
+    enabled: true
+    config:
+      api_url: "https://api.groq.com"
+      models:
+        - "llama2-70b-4096"
+        - "mixtral-8x7b-32768"
+        - "gemma-7b-it"
+      max_tokens: 4000
+      temperature: 0.7
+    fallback_to: ["openai", "anthropic", "local"]
+
+# Agent-specific provider preferences
+agents:
+  assistant:
+    preferred_providers: ["openai", "anthropic", "local", "groq"]
+    fallback_strategy: "round_robin"
+    
+  coder:
+    preferred_providers: ["openai", "anthropic", "local", "groq"]
+    fallback_strategy: "round_robin"
+    
+  reviewer:
+    preferred_providers: ["openai", "anthropic", "local", "groq"]
+    fallback_strategy: "round_robin"
+    
+  explainer:
+    preferred_providers: ["openai", "anthropic", "local", "groq"]
+    fallback_strategy: "round_robin"
+    
+  fixer:
+    preferred_providers: ["openai", "anthropic", "local", "groq"]
+    fallback_strategy: "round_robin"
+    
+  creative:
+    preferred_providers: ["openai", "anthropic", "local", "groq"]
+    fallback_strategy: "round_robin"
+    
+  business:
+    preferred_providers: ["openai", "anthropic", "local", "groq"]
+    fallback_strategy: "round_robin"
+    
+  learning:
+    preferred_providers: ["openai", "anthropic", "local", "groq"]
+    fallback_strategy: "round_robin"
+    
+  security:
+    preferred_providers: ["openai", "anthropic", "local", "groq"]
+    fallback_strategy: "round_robin"
+    
+  translator:
+    preferred_providers: ["openai", "anthropic", "local", "groq"]
+    fallback_strategy: "round_robin"
+
+# Fallback strategies
+fallback_strategies:
+  round_robin:
+    description: "Try providers in order until one works"
+    max_retries: 3
+    
+  parallel:
+    description: "Try multiple providers simultaneously"
+    max_retries: 2
+    
+  smart:
+    description: "Use provider-specific fallback chains"
+    max_retries: 4
+
+# Error handling
+error_handling:
+  max_retries: 3
+  retry_delay: 1  # seconds
+  timeout: 30  # seconds
+  circuit_breaker:
+    enabled: true
+    failure_threshold: 5
+    recovery_timeout: 60  # seconds
+
+# Monitoring
+monitoring:
+  enabled: true
+  log_provider_usage: true
+  track_response_times: true
+  alert_on_failures: true 
